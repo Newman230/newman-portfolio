@@ -18,7 +18,7 @@ const Portfolio = () => {
       title: 'Full Stack Developer',
       icon: <Code className="w-6 h-6" />,
       description: 'Modern web & mobile applications',
-      color: 'bg-blue-500',
+      color: 'bg-slate-800',
       skills: ['React.js', 'JavaScript', 'Node.js', 'API Integration'],
       projects: ['Customer Banking Apps', 'Healthcare Systems', 'Entertainment Platforms']
     },
@@ -26,7 +26,7 @@ const Portfolio = () => {
       title: 'Senior Kony Developer',
       icon: <Award className="w-6 h-6" />,
       description: 'VoltMX/Temenos Infinity specialist (93rd percentile)',
-      color: 'bg-green-500',
+      color: 'bg-indigo-900',
       skills: ['VoltMX', 'Temenos Infinity', 'Legacy Modernization', 'Performance Optimization'],
       projects: ['6+ Banking Applications', 'ADCB Customer Portal', 'Internal Banking Tools']
     },
@@ -34,9 +34,9 @@ const Portfolio = () => {
       title: 'Tech Lead',
       icon: <Users className="w-6 h-6" />,
       description: 'No-Code/Low-Code platform expert',
-      color: 'bg-purple-500',
+      color: 'bg-purple-900',
       skills: ['Power Apps', 'Team Leadership', 'Project Management', 'Strategic Planning'],
-      projects: ['Healthcare Applications', 'HR Management Systems', 'Cross-Domain Solutions']
+      projects: ['Banking Solutions','Healthcare Applications', 'HR Management Systems']
     }
   };
 
@@ -77,7 +77,6 @@ const Portfolio = () => {
       period: 'Dec 2020 - Sep 2021',
       location: 'Chennai, India',
       achievements: [
-        'Spearheaded 4+ applications across multiple domains',
         'Built scalable prototypes for product demonstration',
         'Collaborated with stakeholders for product innovation'
       ]
@@ -88,18 +87,18 @@ const Portfolio = () => {
       period: 'May 2018 - Dec 2020',
       location: 'Chennai, India',
       achievements: [
+        'Spearheaded 4+ applications across multiple domains',
         'Developed scalable mobile and web applications',
-        'Led 2+ internal healthcare applications',
         'Collaborated with cross-functional teams'
       ]
     }
   ];
 
   const certifications = [
-    { name: 'PMP® - Project Management Professional', issuer: 'PMI', year: '2024' },
-    { name: 'VoltMX/Temenos Infinity Certified', issuer: 'Temenos', year: '2023', score: '93rd percentile' },
-    { name: 'IBM Generative AI for Product Management', issuer: 'IBM', year: '2024' },
-    { name: 'IBM Generative AI for Software Development', issuer: 'IBM', year: '2024' }
+    { name: 'PMP® - Project Management Professional', issuer: 'PMI', year: '2025' },
+    { name: 'VoltMX/Temenos Infinity Certified', issuer: 'Temenos', year: '2019', score: '93rd percentile' },
+    { name: 'IBM Generative AI for Product Management', issuer: 'IBM', year: '2025' },
+    { name: 'IBM Generative AI for Software Development', issuer: 'IBM', year: '2025' }
   ];
 
   const AnimatedCounter = ({ target, label }) => {
@@ -119,7 +118,7 @@ const Portfolio = () => {
         <div className="text-3xl font-bold text-white mb-2">
           {target.includes('+') ? `${count}+` : target.includes('%') ? `${count}%` : count}
         </div>
-        <div className="text-blue-200 text-sm">{label}</div>
+        <div className="text-indigo-200 text-sm">{label}</div>
       </div>
     );
   };
@@ -165,7 +164,7 @@ const Portfolio = () => {
   const ExperienceCard = ({ exp, index }) => (
     <div className={`mb-8 flex ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
       <div className={`bg-white rounded-lg shadow-lg p-6 w-full md:w-96 transform transition-all duration-300 hover:scale-105 ${
-        exp.current ? 'ring-2 ring-blue-500' : ''
+        exp.current ? 'ring-2 ring-indigo-500' : ''
       }`}>
         {exp.current && (
           <div className="inline-block bg-green-500 text-white text-xs px-2 py-1 rounded-full mb-2">
@@ -173,7 +172,7 @@ const Portfolio = () => {
           </div>
         )}
         <h3 className="text-xl font-bold text-gray-800">{exp.role}</h3>
-        <div className="text-blue-600 font-semibold">{exp.company}</div>
+        <div className="text-indigo-600 font-semibold">{exp.company}</div>
         <div className="text-gray-500 text-sm flex items-center mt-1">
           <Calendar className="w-4 h-4 mr-1" />
           {exp.period}
@@ -205,7 +204,6 @@ const Portfolio = () => {
             <div className={`text-2xl font-bold transition-colors duration-300 ${
               scrollY > 50 ? 'text-gray-800' : 'text-white'
             }`}>
-              Newman Fernando
             </div>
             
             {/* Desktop Menu */}
@@ -214,8 +212,8 @@ const Portfolio = () => {
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className={`transition-colors duration-300 hover:text-blue-400 ${
-                    scrollY > 50 ? 'text-gray-600 hover:text-blue-600' : 'text-white/90'
+                  className={`transition-colors duration-300 hover:text-indigo-400 ${
+                    scrollY > 50 ? 'text-gray-600 hover:text-indigo-600' : 'text-white/90'
                   }`}
                 >
                   {item}
@@ -241,7 +239,7 @@ const Portfolio = () => {
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="block py-2 text-gray-600 hover:text-blue-600 transition-colors duration-200"
+                  className="block py-2 text-gray-600 hover:text-indigo-600 transition-colors duration-200"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item}
@@ -254,9 +252,11 @@ const Portfolio = () => {
 
       {/* Hero Section */}
       <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800"></div>
-        <div className="absolute inset-0 bg-black/20"></div>
-        
+        {/* <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800"></div>
+        <div className="absolute inset-0 bg-black/20"></div> */}
+<div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-800"></div>
+<div className="absolute inset-0 bg-black/30"></div>
+
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
             Newman Fernando
@@ -284,7 +284,7 @@ const Portfolio = () => {
 
           <a
             href="#about"
-            className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-200"
+            className="inline-flex items-center bg-white text-indigo-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-200"
           >
             Explore My Work
             <ArrowRight className="ml-2 w-5 h-5" />
@@ -301,7 +301,7 @@ const Portfolio = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-800 mb-4">About Me</h2>
-            <div className="w-24 h-1 bg-blue-500 mx-auto"></div>
+            <div className="w-24 h-1 bg-indigo-500 mx-auto"></div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -323,15 +323,15 @@ const Portfolio = () => {
               {/* Contact Info */}
               <div className="space-y-3">
                 <div className="flex items-center text-gray-600">
-                  <Mail className="w-5 h-5 mr-3 text-blue-500" />
+                  <Mail className="w-5 h-5 mr-3 text-indigo-500" />
                   newmanfdo230@gmail.com
                 </div>
                 <div className="flex items-center text-gray-600">
-                  <Phone className="w-5 h-5 mr-3 text-blue-500" />
+                  <Phone className="w-5 h-5 mr-3 text-indigo-500" />
                   +974-72195419
                 </div>
                 <div className="flex items-center text-gray-600">
-                  <MapPin className="w-5 h-5 mr-3 text-blue-500" />
+                  <MapPin className="w-5 h-5 mr-3 text-indigo-500" />
                   Doha, Qatar
                 </div>
               </div>
@@ -353,11 +353,11 @@ const Portfolio = () => {
                   <div key={index}>
                     <div className="flex justify-between mb-1">
                       <span className="text-gray-700 font-medium">{item.skill}</span>
-                      <span className="text-blue-600 font-semibold">{item.level}%</span>
+                      <span className="text-indigo-600 font-semibold">{item.level}%</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div
-                        className="bg-blue-500 h-2 rounded-full transition-all duration-1000 ease-out"
+                        className="bg-indigo-500 h-2 rounded-full transition-all duration-1000 ease-out"
                         style={{ width: `${item.level}%` }}
                       ></div>
                     </div>
@@ -374,19 +374,19 @@ const Portfolio = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-800 mb-4">Experience Timeline</h2>
-            <div className="w-24 h-1 bg-blue-500 mx-auto"></div>
+            <div className="w-24 h-1 bg-indigo-500 mx-auto"></div>
           </div>
 
           <div className="relative">
             {/* Timeline Line - only visible on large screens */}
-            <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-blue-200"></div>
+            <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-indigo-200"></div>
             
             {/* Mobile/Tablet: Single column layout */}
             <div className="lg:hidden space-y-8">
               {experience.map((exp, index) => (
                 <div key={index} className="bg-white rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-105 relative">
                   {/* Mobile timeline indicator */}
-                  <div className="absolute -left-3 top-6 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow-lg"></div>
+                  <div className="absolute -left-3 top-6 w-6 h-6 bg-indigo-500 rounded-full border-4 border-white shadow-lg"></div>
                   
                   {exp.current && (
                     <div className="inline-block bg-green-500 text-white text-xs px-2 py-1 rounded-full mb-2">
@@ -394,7 +394,7 @@ const Portfolio = () => {
                     </div>
                   )}
                   <h3 className="text-xl font-bold text-gray-800">{exp.role}</h3>
-                  <div className="text-blue-600 font-semibold">{exp.company}</div>
+                  <div className="text-indigo-600 font-semibold">{exp.company}</div>
                   <div className="text-gray-500 text-sm flex items-center mt-1">
                     <Calendar className="w-4 h-4 mr-1" />
                     {exp.period}
@@ -432,7 +432,7 @@ const Portfolio = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-800 mb-4">My Three Professional Roles</h2>
-            <div className="w-24 h-1 bg-blue-500 mx-auto mb-6"></div>
+            <div className="w-24 h-1 bg-indigo-500 mx-auto mb-6"></div>
             <p className="text-gray-600 max-w-2xl mx-auto">
               Explore my expertise across three specialized roles. Click on each role to discover 
               my skills, projects, and achievements in that area.
@@ -458,16 +458,16 @@ const Portfolio = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-800 mb-4">Certifications</h2>
-            <div className="w-24 h-1 bg-blue-500 mx-auto"></div>
+            <div className="w-24 h-1 bg-indigo-500 mx-auto"></div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {certifications.map((cert, index) => (
               <div key={index} className="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300">
-                <Award className="w-12 h-12 text-blue-500 mx-auto mb-4" />
+                <Award className="w-12 h-12 text-indigo-500 mx-auto mb-4" />
                 <h3 className="font-bold text-gray-800 mb-2">{cert.name}</h3>
                 <p className="text-gray-600 text-sm mb-1">{cert.issuer}</p>
-                <p className="text-blue-600 text-sm font-semibold">{cert.year}</p>
+                <p className="text-indigo-600 text-sm font-semibold">{cert.year}</p>
                 {cert.score && (
                   <p className="text-green-600 text-xs font-semibold mt-1">{cert.score}</p>
                 )}
@@ -478,10 +478,11 @@ const Portfolio = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 bg-gradient-to-br from-blue-600 to-purple-600">
+      {/* <section id="contact" className="py-20 bg-gradient-to-br from-indigo-600 to-purple-600"> */}
+        <section id="contact" className="py-20 bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">Let's Work Together</h2>
-          <p className="text-blue-100 mb-8 text-lg">
+          <p className="text-indigo-100 mb-8 text-lg">
             Ready to bring your next project to life? Let's discuss how my expertise 
             can help achieve your goals.
           </p>
@@ -489,14 +490,14 @@ const Portfolio = () => {
           <div className="flex flex-wrap justify-center gap-6 mb-8">
             <a
               href="mailto:newmanfdo230@gmail.com"
-              className="flex items-center bg-white text-blue-600 px-6 py-3 rounded-full hover:bg-gray-100 transition-colors duration-200"
+              className="flex items-center bg-white text-indigo-600 px-6 py-3 rounded-full hover:bg-gray-100 transition-colors duration-200"
             >
               <Mail className="w-5 h-5 mr-2" />
               Email Me
             </a>
             <a
               href="tel:+97472195419"
-              className="flex items-center bg-white/20 text-white border-2 border-white px-6 py-3 rounded-full hover:bg-white hover:text-blue-600 transition-colors duration-200"
+              className="flex items-center bg-white/20 text-white border-2 border-white px-6 py-3 rounded-full hover:bg-white hover:text-indigo-600 transition-colors duration-200"
             >
               <Phone className="w-5 h-5 mr-2" />
               Call Me
