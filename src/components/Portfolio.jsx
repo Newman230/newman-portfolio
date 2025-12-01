@@ -19,32 +19,32 @@ const Portfolio = () => {
       icon: <Code className="w-6 h-6" />,
       description: 'Modern web & mobile applications',
       color: 'bg-slate-800',
-      skills: ['React.js', 'JavaScript', 'Node.js', 'API Integration'],
+      skills: ['React.js', 'Kony', 'VoltMX', 'API Integration'],
       projects: ['Customer Banking Apps', 'Healthcare Systems', 'Entertainment Platforms']
     },
     kony: {
-      title: 'Senior Kony Developer',
+      title: 'Solution Architect',
       icon: <Award className="w-6 h-6" />,
-      description: 'VoltMX/Temenos Infinity specialist (93rd percentile)',
+      description: 'AWS Certified Solution Architect',
       color: 'bg-indigo-900',
-      skills: ['VoltMX', 'Temenos Infinity', 'Legacy Modernization', 'Performance Optimization'],
+      skills: ['Digital Transformation', 'Secure and Scalable Systems', 'Legacy Modernization', 'Performance Optimization'],
       projects: ['6+ Banking Applications', 'ADCB Customer Portal', 'Internal Banking Tools']
     },
     techlead: {
-      title: 'Tech Lead',
+      title: 'Technical Lead',
       icon: <Users className="w-6 h-6" />,
       description: 'No-Code/Low-Code platform expert',
       color: 'bg-purple-900',
       skills: ['Power Apps', 'Team Leadership', 'Project Management', 'Strategic Planning'],
-      projects: ['Banking Solutions','Healthcare Applications', 'HR Management Systems']
+      projects: ['Banking Solutions', 'Healthcare Applications', 'HR Management Systems']
     }
   };
 
   const stats = [
     { number: '7+', label: 'Years Experience' },
     { number: '10+', label: 'Banking Apps' },
-    { number: '6+', label: 'Cross-Domain Projects' },
-    { number: '93%', label: 'Kony Certification' }
+    { number: '8  +', label: 'Cross-Domain Projects' },
+    { number: '93%', label: 'Kony/ VoltMX Certification' }
   ];
 
   const experience = [
@@ -55,8 +55,9 @@ const Portfolio = () => {
       location: 'Doha, Qatar',
       current: true,
       achievements: [
-        'Leading mobility initiatives and cross-platform development',
-        'Driving innovation in healthcare domain applications'
+        'Leading mobile and low-code engineering initiatives for internal enterprise applications.',
+        'Architecting scalable components, strengthening app security & stability.',
+        'Driving automation, DevOps adoption, and modern engineering practices.',
       ]
     },
     {
@@ -65,10 +66,12 @@ const Portfolio = () => {
       period: 'Sep 2021 - Jun 2025',
       location: 'Abu Dhabi, UAE',
       achievements: [
-        'Spearheaded 6+ banking applications for ADCB',
-        'Led teams across VoltMX, React, and Power Apps platforms',
-        'Implemented CI/CD pipelines using Azure DevOps',
-        'Mentored junior developers and optimized legacy systems'
+        'Led end-to-end delivery of 6+ banking applications (mobile, web & micro-apps) for ADCB, serving both customers and internal staff, driving enhanced performance, scalability, and adoption.',
+        'Spearheaded VoltMX → React modernization strategy, improving user experience, reducing load times, and enhancing maintainability across multiple applications.',
+        'Designed and delivered enterprise-grade features including transfers, bill payments, HR services, IPO workflows, and service requests, ensuring secure and compliant operations.',
+        'Developed secure, scalable workflows aligned with OWASP standards and banking compliance, minimizing operational and security risks.',
+        'Optimized APIs, backend services, and CI/CD pipelines (Azure DevOps) to improve system reliability, accelerate releases, and reduce deployment errors by 40%.',
+        'Integrated critical enterprise SDKs (UAE PASS, EFR, Dynatrace) and coordinated cross-functional teams including business stakeholders, QA, architects, and vendors to ensure timely delivery of high-impact solutions.',
       ]
     },
     {
@@ -77,8 +80,10 @@ const Portfolio = () => {
       period: 'Dec 2020 - Sep 2021',
       location: 'Chennai, India',
       achievements: [
-        'Built scalable prototypes for product demonstration',
-        'Collaborated with stakeholders for product innovation'
+        'Mentored junior developers, boosting team productivity and project delivery efficiency.',
+        'Built scalable prototypes to demonstrate product vision and validate technical feasibility.',
+        'Collaborated with cross-functional teams and stakeholders to drive product innovation and align solutions with business goals.',
+
       ]
     },
     {
@@ -87,15 +92,15 @@ const Portfolio = () => {
       period: 'May 2018 - Dec 2020',
       location: 'Chennai, India',
       achievements: [
-        'Spearheaded 4+ applications across multiple domains',
-        'Developed scalable mobile and web applications',
-        'Collaborated with cross-functional teams'
+        'Spearheaded 4+ applications across Healthcare, Entertainment, and HR domains, driving end-to-end delivery and high-quality outcomes.',
+        'Designed and developed scalable mobile and web applications, ensuring performance, maintainability, and cross-platform compatibility.'
       ]
     }
   ];
 
   const certifications = [
     { name: 'PMP® - Project Management Professional', issuer: 'PMI', year: '2025' },
+    { name: 'AWS Certified Solutions Architect Associate', issuer: 'Amazon Web Services', year: '2025' },
     { name: 'VoltMX/Temenos Infinity Certified', issuer: 'Temenos', year: '2019', score: '93rd percentile' },
     { name: 'IBM Generative AI for Product Management', issuer: 'IBM', year: '2025' },
     { name: 'IBM Generative AI for Software Development', issuer: 'IBM', year: '2025' }
@@ -103,7 +108,7 @@ const Portfolio = () => {
 
   const AnimatedCounter = ({ target, label }) => {
     const [count, setCount] = useState(0);
-    
+
     useEffect(() => {
       const timer = setTimeout(() => {
         if (count < parseInt(target)) {
@@ -126,11 +131,10 @@ const Portfolio = () => {
   const RoleCard = ({ roleKey, role, isActive, onClick }) => (
     <div
       onClick={() => onClick(roleKey)}
-      className={`p-6 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 ${
-        isActive 
-          ? `${role.color} text-white shadow-lg scale-105` 
-          : 'bg-white text-gray-800 hover:bg-gray-50 shadow-md'
-      }`}
+      className={`p-6 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-105 ${isActive
+        ? `${role.color} text-white shadow-lg scale-105`
+        : 'bg-white text-gray-800 hover:bg-gray-50 shadow-md'
+        }`}
     >
       <div className="flex items-center mb-3">
         {role.icon}
@@ -163,9 +167,8 @@ const Portfolio = () => {
 
   const ExperienceCard = ({ exp, index }) => (
     <div className={`mb-8 flex ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
-      <div className={`bg-white rounded-lg shadow-lg p-6 w-full md:w-96 transform transition-all duration-300 hover:scale-105 ${
-        exp.current ? 'ring-2 ring-indigo-500' : ''
-      }`}>
+      <div className={`bg-white rounded-lg shadow-lg p-6 w-full md:w-96 transform transition-all duration-300 hover:scale-105 ${exp.current ? 'ring-2 ring-indigo-500' : ''
+        }`}>
         {exp.current && (
           <div className="inline-block bg-green-500 text-white text-xs px-2 py-1 rounded-full mb-2">
             Current Position
@@ -196,25 +199,22 @@ const Portfolio = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Navigation */}
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrollY > 50 ? 'bg-white/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
-      }`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
+        }`}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <div className={`text-2xl font-bold transition-colors duration-300 ${
-              scrollY > 50 ? 'text-gray-800' : 'text-white'
-            }`}>
+            <div className={`text-2xl font-bold transition-colors duration-300 ${scrollY > 50 ? 'text-gray-800' : 'text-white'
+              }`}>
             </div>
-            
+
             {/* Desktop Menu */}
             <div className="hidden md:flex space-x-8">
               {['Home', 'About', 'Experience', 'Roles', 'Contact'].map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className={`transition-colors duration-300 hover:text-indigo-400 ${
-                    scrollY > 50 ? 'text-gray-600 hover:text-indigo-600' : 'text-white/90'
-                  }`}
+                  className={`transition-colors duration-300 hover:text-indigo-400 ${scrollY > 50 ? 'text-gray-600 hover:text-indigo-600' : 'text-white/90'
+                    }`}
                 >
                   {item}
                 </a>
@@ -223,9 +223,8 @@ const Portfolio = () => {
 
             {/* Mobile Menu Button */}
             <button
-              className={`md:hidden transition-colors duration-300 ${
-                scrollY > 50 ? 'text-gray-800' : 'text-white'
-              }`}
+              className={`md:hidden transition-colors duration-300 ${scrollY > 50 ? 'text-gray-800' : 'text-white'
+                }`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -254,8 +253,8 @@ const Portfolio = () => {
       <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
         {/* <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800"></div>
         <div className="absolute inset-0 bg-black/20"></div> */}
-<div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-800"></div>
-<div className="absolute inset-0 bg-black/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-800"></div>
+        <div className="absolute inset-0 bg-black/30"></div>
 
         <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
@@ -264,7 +263,7 @@ const Portfolio = () => {
           <p className="text-xl md:text-2xl mb-8 opacity-90">
             PMP® Certified Tech Professional | Bridging Technology & Project Management
           </p>
-          
+
           {/* Role Pills */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             {Object.entries(roles).map(([key, role]) => (
@@ -310,13 +309,10 @@ const Portfolio = () => {
                 Professional Summary
               </h3>
               <p className="text-gray-600 mb-6 leading-relaxed">
-                PMP® certified technology professional with 7+ years of experience spanning three 
-                specialized roles. I architect scalable solutions as a Full Stack Developer, lead 
-                complex implementations as a Senior Kony Developer, and drive innovation as a Tech 
-                Lead for no-code/low-code platforms.
+                PMP®-certified Technical Leader & Solution Architect with 7+ years of experience driving digital transformation and delivering scalable web and mobile solutions. Expertise in low-code/no-code platforms, AI-driven applications, and cloud technologies (AWS/Azure). Skilled in solution design, technical governance, and end-to-end delivery, with a proven ability to align business requirements with secure, efficient, and innovative architectures.
               </p>
               <p className="text-gray-600 mb-8 leading-relaxed">
-                My unique combination of technical expertise and project management skills enables 
+                My unique combination of technical expertise and project management skills enables
                 me to deliver business-focused solutions across banking, healthcare, and enterprise domains.
               </p>
 
@@ -348,7 +344,8 @@ const Portfolio = () => {
                   { skill: 'Power Apps (Low-Code)', level: 90 },
                   { skill: 'React.js/JavaScript', level: 85 },
                   { skill: 'Mobile Development', level: 85 },
-                  { skill: 'Azure DevOps & CI/CD', level: 80 }
+                  { skill: 'Azure DevOps & CI/CD', level: 80 },
+                  { skill: 'AWS Cloud', level: 80 }
                 ].map((item, index) => (
                   <div key={index}>
                     <div className="flex justify-between mb-1">
@@ -380,14 +377,14 @@ const Portfolio = () => {
           <div className="relative">
             {/* Timeline Line - only visible on large screens */}
             <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-indigo-200"></div>
-            
+
             {/* Mobile/Tablet: Single column layout */}
             <div className="lg:hidden space-y-8">
               {experience.map((exp, index) => (
                 <div key={index} className="bg-white rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-105 relative">
                   {/* Mobile timeline indicator */}
                   <div className="absolute -left-3 top-6 w-6 h-6 bg-indigo-500 rounded-full border-4 border-white shadow-lg"></div>
-                  
+
                   {exp.current && (
                     <div className="inline-block bg-green-500 text-white text-xs px-2 py-1 rounded-full mb-2">
                       Current Position
@@ -434,7 +431,7 @@ const Portfolio = () => {
             <h2 className="text-4xl font-bold text-gray-800 mb-4">My Three Professional Roles</h2>
             <div className="w-24 h-1 bg-indigo-500 mx-auto mb-6"></div>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Explore my expertise across three specialized roles. Click on each role to discover 
+              Explore my expertise across three specialized roles. Click on each role to discover
               my skills, projects, and achievements in that area.
             </p>
           </div>
@@ -479,11 +476,11 @@ const Portfolio = () => {
 
       {/* Contact Section */}
       {/* <section id="contact" className="py-20 bg-gradient-to-br from-indigo-600 to-purple-600"> */}
-        <section id="contact" className="py-20 bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-800">
+      <section id="contact" className="py-20 bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">Let's Work Together</h2>
           <p className="text-indigo-100 mb-8 text-lg">
-            Ready to bring your next project to life? Let's discuss how my expertise 
+            Ready to bring your next project to life? Let's discuss how my expertise
             can help achieve your goals.
           </p>
 
