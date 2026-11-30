@@ -1,13 +1,29 @@
-# React + Vite
+# newmanfdo.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Newman Fernando — Solution Architect · Applied AI.
 
-Currently, two official plugins are available:
+Built with React 19, Vite 7, Tailwind CSS v4 and framer-motion. Deployed on Vercel.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Updating content
 
-## Expanding the ESLint configuration
+All copy (profile, experience, projects, skills, certifications) lives in `src/data/content.js`.
+Edit that file and push — no component changes needed.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# newman-portfolio
+## Develop
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build to dist/
+npm run lint
+```
+
+## Structure
+
+```
+src/
+  data/content.js        # all site content
+  components/            # one component per section + ui.jsx (shared helpers)
+  assets/                # photo and logo mark
+public/                  # favicon, apple-touch-icon, og-image (social preview)
+```

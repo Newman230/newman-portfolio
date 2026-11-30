@@ -1,61 +1,52 @@
-import { motion } from "framer-motion";
-
-const experiences = [
-  {
-    role: "Mobility Lead",
-    company: "HMC (via Novel Corp)",
-    period: "Jun 2025 - Present",
-    location: "Doha, Qatar",
-  },
-  {
-    role: "Senior Software Engineer",
-    company: "ADCB (via Dicetek)",
-    period: "Sep 2021 - Jun 2025",
-    location: "Abu Dhabi, UAE",
-  },
-  {
-    role: "Specialist Software Engineer",
-    company: "L&T Infotech",
-    period: "Dec 2020 - Sep 2021",
-    location: "Chennai, India",
-  },
-  {
-    role: "Software Engineer",
-    company: "Nesh Technologies",
-    period: "May 2018 - Dec 2020",
-    location: "Chennai, India",
-  },
-];
+import { experience } from "../data/content.js";
+import { Reveal, Section, Tag } from "./ui.jsx";
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-16 px-6 bg-white">
-      <motion.h2
-        initial={{ opacity: 0, x: -30 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        className="text-3xl font-semibold mb-6"
-      >
-        Experience
-      </motion.h2>
-      <div className="space-y-6">
-        {experiences.map((exp, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.2 }}
-            className="p-6 rounded-xl shadow-md bg-gray-50"
-          >
-            <h3 className="text-xl font-bold">{exp.role}</h3>
-            <p className="text-gray-600">
-              {exp.company} | {exp.period}
-            </p>
-            <p className="text-gray-500 text-sm">{exp.location}</p>
-          </motion.div>
+    <Section id="experience" index="02" label="Experience" title="Eight years across banking and healthcare.">
+      <ol className="relative border-l border-line">
+        {experience.map((job, i) => (
+          <li key={job.company} className="relative pb-14 pl-8 last:pb-0">
+            <span
+              className={`absolute top-1.5 -left-[5px] h-[9px] w-[9px] rounded-full ${
+                job.current ? "bg-accent ring-4 ring-accent-soft" : "border border-muted bg-paper"
+              }`}
+              aria-hidden="true"
+            />
+            <Reveal delay={i * 0.03}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <p className="font-mono text-xs text-muted">
+                  {job.period} · {job.location}
+                </p>
+                {job.current && (
+                  <span className="font-mono text-[10px] tracking-wider text-accent uppercase">Current</span>
+                )}
+              </div>
+              <h3 className="mt-2 text-xl font-medium leading-snug sm:text-2xl">{job.role}</h3>
+              <p className="mt-1 text-muted">
+                <span className="text-ink">{job.company}</span>
+                {job.via && <span> · {job.via}</span>}
+              </p>
+              {job.summary && <p className="mt-4 max-w-2xl leading-relaxed">{job.summary}</p>}
+              <ul className="mt-4 max-w-2xl space-y-2.5">
+                {job.points.map((pt) => (
+                  <li key={pt} className="relative pl-5 text-[15px] leading-relaxed text-muted">
+                    <span className="absolute top-[0.7em] left-0 h-px w-2.5 bg-accent" aria-hidden="true" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              {job.tags && (
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {job.tags.map((t) => (
+                    <Tag key={t}>{t}</Tag>
+                  ))}
+                </div>
+              )}
+            </Reveal>
+          </li>
         ))}
-      </div>
-    </section>
+      </ol>
+    </Section>
   );
 }
